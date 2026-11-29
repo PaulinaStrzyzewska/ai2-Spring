@@ -1,0 +1,44 @@
+### Lista osób
+GET http://localhost:55681/api/people
+Accept: application/json
+
+### Pobierz pierwszą osobę
+GET http://localhost:55681/api/people/0
+Accept: application/json
+
+### Nieistniejąca osoba — oczekiwane 404
+GET http://localhost:55681/api/people/999
+Accept: application/json
+
+### Dodaj osobę — oczekiwane 201
+POST http://localhost:55681/api/people
+Content-Type: application/json
+
+{
+  "firstName": "Ola",
+  "familyName": "Nowak"
+}
+
+### Zmień pierwszą osobę — oczekiwane 200
+PUT http://localhost:55681/api/people/0
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "familyName": "Lis"
+}
+
+### Zmień nieistniejącą osobę — oczekiwane 404
+PUT http://localhost:55681/api/people/999
+Content-Type: application/json
+
+{
+  "firstName": "Tomasz",
+  "familyName": "Kot"
+}
+
+### Usuń dodaną osobę — oczekiwane 204
+DELETE http://localhost:55681/api/people/2
+
+### Usuń nieistniejącą osobę — oczekiwane 404
+DELETE http://localhost:55681/api/people/999
